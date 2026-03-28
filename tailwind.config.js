@@ -5,7 +5,11 @@ export default {
     "./src/**/*.{ts,tsx,js,jsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      backgroundImage: {
+        payment: "url('/public/payment.jpg')",
+      },
+    },
   },
   plugins: [],
 }

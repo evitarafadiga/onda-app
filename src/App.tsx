@@ -4,6 +4,7 @@ import { LoginPage } from "./auth/pages/LoginPage";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { DashboardLayout } from "./layouts/DashboardLayout";
 import { DashboardPage } from "./dashboard/pages/DashboardPage";
+import { NotFoundPage } from "./notfound/NotFound";
 
 function App() {
   return (
@@ -23,8 +24,10 @@ function App() {
         </Route>
       </Route>
 
+      <Route path="/not-found" element={<NotFoundPage />} />
+
       {/* Redirect all other unknown routes */}
-      <Route path="*" element={<Navigate to="/login" replace />} />
+      <Route path="*" element={<Navigate to="/not-found" replace />} />
     </Routes>
   );
 }
