@@ -5,7 +5,6 @@ interface User {
   id: string;
   email: string;
   name: string;
-  balance: number;
 }
 
 interface AuthState {
@@ -22,7 +21,7 @@ export const useAuthStore = create<AuthState>()(
       isAuthenticated: false,
       login: (email: string) =>
         set({
-          user: { id: "1", email, name: email.split("@")[0], balance: 12450.00 },
+          user: { id: "1", email, name: email.split("@")[0] },
           isAuthenticated: true,
         }),
       logout: () => set({ user: null, isAuthenticated: false }),

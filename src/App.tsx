@@ -5,6 +5,7 @@ import { ProtectedRoute } from "./components/ProtectedRoute";
 import { DashboardLayout } from "./layouts/DashboardLayout";
 import { DashboardPage } from "./dashboard/pages/DashboardPage";
 import { NotFoundPage } from "./notfound/NotFound";
+import { TransferForm } from "./transfer/TransferForm";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/transfer" element={<TransferForm />} />
           
           {/* Redirect authenticated base to dashboard */}
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
