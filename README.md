@@ -8,12 +8,12 @@ para a API:
 npm run api 
 ```
 ### Login
-Email: qualquer@coisa
-<br>Senha de teste: 6 dígitos no mínimo
+Email: demo@onda.com
+<br>Senha de teste: password123
 
 ### Persistência
-Local Storage: auth-storage
-
+Local Storage: auth-storage com dados globais (usuário)
+db.json: saldo, transações como se fossem do servidor
 # Segurança
 ### Engenharia Reversa
 
@@ -43,7 +43,7 @@ Como não foi solicitado UI (a parte gráfica) embora tenha começado, foquei na
 • Vitest
 
 ## Melhorias Futuras
-
+- UI
 - OAuth 2.0 com digital do polegar no celular/notebook
 - Biometric Auth (Face ID)
 - Ocultar saldo

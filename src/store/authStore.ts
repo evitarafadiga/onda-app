@@ -1,33 +1,51 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-
-interface User {
-  id: string;
-  email: string;
-  name: string;
-}
+import { loginApi, getMeApi, type AuthUser } from "@/api/auth";
 
 interface AuthState {
-  user: User | null;
+  user: AuthUser | null;
+  token: string | null;
   isAuthenticated: boolean;
-  login: (email: string) => void;
+  login: (email: string, password: string) => Promise<void>;
   logout: () => void;
+  refreshUser: () => Promise<void>;
 }
 
 export const useAuthStore = create<AuthState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       user: null,
+      token: null,
       isAuthenticated: false,
-      login: (email: string) =>
-        set({
-          user: { id: "1", email, name: email.split("@")[0] },
-          isAuthenticated: true,
-        }),
-      logout: () => set({ user: null, isAuthenticated: false }),
+
+      /**
+       * Calls POST /auth/login, stores the JWT and user on success.
+       * Throws on invalid credentials so the form can display the error.
+       */
+      login: async (email: string, password: string) => {
+        const { token, user } = await loginApi(email, password);
+        set({ token, user, isAuthenticated: true });
+      },
+
+      logout: () => set({ user: null, token: null, isAuthenticated: false }),
+
+      /**
+       * Re-validates the stored token with the server.
+       * Logs the user out if the token is expired or invalid.
+       */
+      refreshUser: async () => {
+        try {
+          const user = await getMeApi();
+          set({ user, isAuthenticated: true });
+        } catch {
+          get().logout();
+        }
+      },
     }),
     {
-      name: "auth-storage", // name of the item in the storage (must be unique)
+      name: "auth-storage",
+      // Version 1 = JWT era. Old sessions (no token field) are auto-cleared.
+      version: 1,
     }
   )
 );

@@ -10,7 +10,7 @@ interface SpinnerProps {
 export function Spinner({ size = "h-8 w-8", className, label = "Loading…" }: SpinnerProps) {
   return (
     <svg
-      fill="hsl(228, 97%, 42%)"
+      fill="#E66E19"
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
       className={cn(size, className)}

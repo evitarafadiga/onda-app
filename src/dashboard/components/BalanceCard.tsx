@@ -27,7 +27,7 @@ export function BalanceCard() {
 
         {isLoading ? (
           <div className="flex items-center gap-3 h-10">
-            <Spinner size="h-7 w-7" label="Loading balance…" />
+            <Spinner size="h-[28px] w-[28px]" label="Loading balance…" />
             <span className="text-sm text-gray-400">Updating balance…</span>
           </div>
         ) : (
@@ -55,7 +55,7 @@ export function BalanceCard() {
 
       {/* Actions */}
       <div className="flex items-center justify-between pt-1">
-        <button className="text-sm font-bold text-brand-blue hover:underline flex items-center gap-1">
+        <button onClick={() => navigate("/statement")} className="text-sm font-bold text-brand-blue hover:underline flex items-center gap-1">
           view statement <ArrowRight size={14} />
         </button>
         <button

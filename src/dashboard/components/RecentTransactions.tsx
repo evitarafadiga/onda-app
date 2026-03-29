@@ -67,7 +67,7 @@ export function RecentTransactions() {
       <CardContent>
         {isLoading ? (
           <div className="flex flex-col items-center justify-center gap-3 py-12">
-            <Spinner size="h-10 w-10" label="Loading transactions…" />
+            <Spinner size="h-[28px] w-[28px]" label="Loading transactions…" />
             <p className="text-sm text-muted-foreground">Loading transactions…</p>
           </div>
         ) : transfers.length === 0 ? (

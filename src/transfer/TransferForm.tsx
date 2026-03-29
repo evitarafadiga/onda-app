@@ -126,7 +126,7 @@ export function TransferForm() {
             </Label>
             <Input
               id="recipient"
-              placeholder="e.g. João Silva or 123456-7"
+              placeholder="e.g. JobZ Silva or 123456-7"
               {...register("recipient")}
               className={errors.recipient ? "border-red-400 focus-visible:ring-red-400" : ""}
             />
@@ -144,7 +144,7 @@ export function TransferForm() {
             </Label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-medium select-none">
-                R$
+                
               </span>
               <Input
                 id="amount"
@@ -185,7 +185,7 @@ export function TransferForm() {
           >
             {isLoading ? (
               <>
-                <Spinner size="h-5 w-5" label="Processing…" />
+                <Spinner size="h-[28px] w-[28px]" label="Processing…" />
                 Processing…
               </>
             ) : (

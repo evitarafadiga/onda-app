@@ -7,7 +7,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
  * Guarantees the flag stays `true` for at least `minMs` milliseconds,
  * even if the underlying async fn resolves faster.
  */
-export function useMinLoading(minMs = 3000) {
+export function useMinLoading(minMs = 2000) {
   const [isLoading, setIsLoading] = useState(false);
 
   const run = useCallback(

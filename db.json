@@ -1,4 +1,12 @@
 {
+  "users": [
+    {
+      "id": "1",
+      "email": "demo@onda.com",
+      "name": "Demo User",
+      "password": "$2b$10$f8T6aMQpaKw9CAP9Kt7cLeQPrT5wg4PeEdUq1KtL2Mqv..RyjPYc."
+    }
+  ],
   "transfers": [
     {
       "id": "mock-1",
@@ -71,11 +79,26 @@
       "date": "2026-03-29",
       "status": "Completed",
       "id": "paL5KCak2ZE"
+    },
+    {
+      "recipient": "Robyn",
+      "amount": 2000,
+      "description": "I like to go OUT",
+      "date": "2026-03-29",
+      "status": "Completed",
+      "id": "tA2NlEm3a9A"
+    },
+    {
+      "recipient": "João",
+      "amount": 150,
+      "description": "Royalties",
+      "date": "2026-03-29",
+      "status": "Completed",
+      "id": "YbfEbXtYqSk"
     }
   ],
   "account": {
     "id": "1",
-    "balance": 11488
-  },
-  "$schema": "./node_modules/json-server/schema.json"
+    "balance": 9338
+  }
 }
